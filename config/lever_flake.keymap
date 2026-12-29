@@ -5,89 +5,100 @@
 #include <dt-bindings/zmk/pointing.h>
 #include "keys_de.h"
 
+//TOOD: add home row mods
+//TODO: gaming mode layer w/o any combos etc. making sure not to mess with gaming.
 
-//TODO: gaming mode
-//      Layer w/o any combos etc. making sure not to mess with gaming.
-//      Also 
-//TODO: add home row mods
+#define BASE      0
+#define SYMBOL    1
+#define NUMBER    2
+#define MED_NP    3
+#define MOUSE     4
+#define GAME      5
+#define BT_CTL    6
+
+// ┌────┬────┬────┬────┬────┬────┐           ┌────┬────┬────┬────┬────┬────┐
+//   00   01   02   03   04   05               06   07   08   09   10   11
+// ├────┼────┼────┼────┼────┼────┤           ├────┼────┼────┼────┼────┼────┤
+//   12   13   14   15   16   17               18   19   20   21   22   23
+// ├────┼────┼────┼────┼────┼────┤           ├────┼────┼────┼────┼────┼────┤
+//   24   25   26   27   28   29               30   31   32   33   34   35
+// ├────┼────┼────┼────┼────┼────┤           ├────┼────┼────┼────┼────┼────┤
+//   36   37   38   39   40   41               42   43   44   45   46   47
+// └────┴────┼────┼────┼────┼────┼────┐ ┌────┼────┼────┼────┼────┼────┴────┘
+//             48   49   50   51   52     53   54   55   56   57
+//           └────┴────┴────┴────┴────┘ └────┴────┴────┴────┴────┘
 
 / {
+    behaviors {
+        layer_on: toggle_layer_on_only {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            display-name = "Toggle Layer On";
+            toggle-mode = "on";
+            locking;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
         escape {
             bindings = <&kp ESCAPE>;
             key-positions = <13 14>;
-            layers = <0 2 3 5>;
+            layers = <BASE MED_NP MOUSE>;
         };
-    
+
         enter {
             bindings = <&kp ENTER>;
             key-positions = <45 46>;
-            layers = <0 2 5>;
+            layers = <BASE>;
         };
 
         backspace {
             bindings = <&kp BACKSPACE>;
             key-positions = <22 21>;
-            layers = <0 2 3 5>;
+            layers = <BASE>;
+        };
+
+        goto_base_layer {
+            bindings = <&to BASE>;
+            key-positions = <31 32 33>;
+            layers = <MED_NP MOUSE>;
+        };
+
+        goto_mouse_layer {
+            bindings = <&layer_on MOUSE>;
+            key-positions = <43 44 45>;
+            layers = <BASE>;
+        };
+
+        goto_kp_mode {
+            bindings = <&layer_on MED_NP>;
+            key-positions = <19 20 21>;
+            layers = <BASE>;
         };
 
         numlock {
             bindings = <&kp KP_NUMLOCK>;
             key-positions = <18 19>;
-            layers = <3>;
-        };
-
-        mouse_mode_on {
-            bindings = <&tog 4>;
-            key-positions = <43 44 45>;
-            layers = <0>;
-        };
-
-        mouse_mode_off {
-            bindings = <&tog 4>;
-            key-positions = <43 44 45>;
-            layers = <4>;
+            layers = <MED_NP>;
         };
     };
-
-    // ┌────┬────┬────┬────┬────┬────┐           ┌────┬────┬────┬────┬────┬────┐
-    //   00   01   02   03   04   05               06   07   08   09   10   11
-    // ├────┼────┼────┼────┼────┼────┤           ├────┼────┼────┼────┼────┼────┤
-    //   12   13   14   15   16   17               18   19   20   21   22   23
-    // ├────┼────┼────┼────┼────┼────┤           ├────┼────┼────┼────┼────┼────┤
-    //   24   25   26   27   28   29               30   31   32   33   34   35
-    // ├────┼────┼────┼────┼────┼────┤           ├────┼────┼────┼────┼────┼────┤
-    //   36   37   38   39   40   41               42   43   44   45   46   47
-    // └────┴────┼────┼────┼────┼────┼────┐ ┌────┼────┼────┼────┼────┼────┴────┘
-    //             48   49   50   51   52     53   54   55   56   57
-    //           └────┴────┴────┴────┴────┘ └────┴────┴────┴────┴────┘
 
     keymap {
         compatible = "zmk,keymap";
 
         base {
             bindings = <
-&kp ESCAPE  &kp DE_N1  &kp DE_N2  &kp DE_N3  &kp DE_N4  &kp DE_N5       &kp DE_N6  &kp DE_N7  &kp DE_N8     &kp DE_N9      &kp DE_N0        &kp BSPC
-&kp TAB     &kp DE_Q   &kp DE_W   &kp DE_E   &kp DE_R   &kp DE_T        &kp DE_Z   &kp DE_U   &kp DE_I      &kp DE_O       &kp DE_P         &kp DE_U_UMLAUT
-&kp LSHFT   &kp DE_A   &kp DE_S   &kp DE_D   &kp DE_F   &kp DE_G        &kp DE_H   &kp DE_J   &kp DE_K      &kp DE_L       &kp DE_O_UMLAUT  &kp DE_A_UMLAUT
-&kp LCTRL   &kp DE_Y   &kp DE_X   &kp DE_C   &kp DE_V   &kp DE_B        &kp DE_N   &kp DE_M   &kp DE_COMMA  &kp DE_PERIOD  &kp DE_MINUS     &kp ENTER
-            &kp LGUI   &kp LGUI   &kp LALT   &kp LSHFT  &kp DE_SPACE    &mo 2      &mo 3      &kp RALT      &mo 5          &mo 6
+&kp ESCAPE  &kp DE_N1   &kp DE_N2  &kp DE_N3  &kp DE_N4  &kp DE_N5       &kp DE_N6   &kp DE_N7   &kp DE_N8     &kp DE_N9      &kp DE_N0        &kp BSPC
+&kp TAB     &kp DE_Q    &kp DE_W   &kp DE_E   &kp DE_R   &kp DE_T        &kp DE_Z    &kp DE_U    &kp DE_I      &kp DE_O       &kp DE_P         &kp DE_U_UMLAUT
+&kp LSHFT   &kp DE_A    &kp DE_S   &kp DE_D   &kp DE_F   &kp DE_G        &kp DE_H    &kp DE_J    &kp DE_K      &kp DE_L       &kp DE_O_UMLAUT  &kp DE_A_UMLAUT
+&kp LCTRL   &kp DE_Y    &kp DE_X   &kp DE_C   &kp DE_V   &kp DE_B        &kp DE_N    &kp DE_M    &kp DE_COMMA  &kp DE_PERIOD  &kp DE_MINUS     &kp ENTER
+            &mo MED_NP  &kp LGUI   &kp LALT   &kp LSHFT  &kp DE_SPACE    &mo SYMBOL  &mo NUMBER  &kp RALT      &kp RALT       &mo BT_CTL
             >;
         };
 
-        game {
-            bindings = <
-&kp ESCAPE  &kp DE_N1  &kp DE_N2  &kp DE_N3  &kp DE_N4  &kp DE_N5       &kp DE_N6  &kp DE_N7  &kp DE_N8     &kp DE_N9      &kp DE_N0        &kp BSPC
-&kp TAB     &kp DE_Q   &kp DE_W   &kp DE_E   &kp DE_R   &kp DE_T        &kp DE_Z   &kp DE_U   &kp DE_I      &kp DE_O       &kp DE_P         &kp DE_U_UMLAUT
-&kp LSHFT   &kp DE_A   &kp DE_S   &kp DE_D   &kp DE_F   &kp DE_G        &kp DE_H   &kp DE_J   &kp DE_K      &kp DE_L       &kp DE_O_UMLAUT  &kp DE_A_UMLAUT
-&kp LCTRL   &kp DE_Y   &kp DE_X   &kp DE_C   &kp DE_V   &kp DE_B        &kp DE_N   &kp DE_M   &kp DE_COMMA  &kp DE_PERIOD  &kp DE_MINUS     &kp ENTER
-            &kp LGUI   &kp LGUI   &kp LALT   &kp LSHFT  &kp DE_SPACE    &mo 2      &mo 3      &kp RALT      &kp LALT       &mo 1
-            >;
-        };
-
-        symbol {
+        symbols {
             bindings = <
 &trans  &kp F1        &kp F2        &kp F3            &kp F4            &kp F5          &kp F6    &kp F7    &kp F8         &kp F9         &kp F10       &trans
 &trans  &kp DE_LT     &kp DE_SLASH  &kp DE_PIPE       &kp DE_BACKSLASH  &kp DE_GT       &kp INS   &kp HOME  &kp PAGE_UP    &kp DE_ESZETT  &kp DE_PLUS   &kp DE_STAR
@@ -97,13 +108,23 @@
             >;
         };
 
-        numpad {
+        numbers {
             bindings = <
-&trans  &trans         &trans  &trans  &trans  &trans    &none          &none      &none      &none      &none         &trans
-&trans  &kp DE_DEGREE  &trans  &trans  &trans  &trans    &kp DE_COLON   &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_MINUS  &kp KP_DIVIDE
-&trans  &kp DE_CARET   &trans  &trans  &trans  &trans    &kp DE_COMMA   &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_PLUS   &kp KP_MULTIPLY
-&trans  &trans         &trans  &trans  &trans  &trans    &kp DE_PERIOD  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_ENTER  &trans
-        &trans         &trans  &trans  &trans  &trans    &none          &trans     &kp KP_N0  &trans     &trans
+&trans  &trans     &trans     &trans     &trans     &trans          &trans     &trans        &trans        &trans         &trans        &trans
+&trans  &kp F1     &kp F2     &kp F3     &kp F4     &kp F5          &kp F6     &kp F7        &kp F8        &kp F9         &kp F10       &trans
+&trans  &kp DE_N1  &kp DE_N2  &kp DE_N3  &kp DE_N4  &kp DE_N5       &kp DE_N6  &kp DE_N7     &kp DE_N8     &kp DE_N9      &kp DE_N0     &trans
+&trans  &kp F11    &kp F12    &trans     &trans     &kp DE_CARET    &trans     &kp DE_COLON  &kp DE_COMMA  &kp DE_PERIOD  &kp DE_MINUS  &trans
+        &trans     &trans     &trans     &trans     &trans          &trans     &trans        &trans        &trans         &trans
+            >;
+        };
+
+        media_numpad {
+            bindings = <
+&trans  &trans  &trans        &trans            &trans      &trans    &none          &none      &none      &none      &none         &kp BSPC
+&trans  &trans  &kp C_VOL_UP  &kp C_NEXT        &trans      &trans    &kp DE_COLON   &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_MINUS  &kp KP_DIVIDE
+&trans  &trans  &kp C_MUTE    &kp C_PLAY_PAUSE  &kp C_STOP  &trans    &kp DE_COMMA   &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_PLUS   &kp KP_MULTIPLY
+&trans  &trans  &kp C_VOL_DN  &kp C_PREV        &trans      &trans    &kp DE_PERIOD  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_ENTER  &kp ENTER
+        &trans  &trans        &trans            &trans      &trans    &trans         &kp KP_N0  &kp RALT   &trans     &trans
             >;
         };
 
@@ -117,24 +138,34 @@
             >;
         };
 
-        numbers {
+        game {
             bindings = <
-&trans  &trans     &trans     &trans     &trans     &trans       &trans     &trans        &trans        &trans         &trans        &trans
-&trans  &kp F1     &kp F2     &kp F3     &kp F4     &kp F5       &kp F6     &kp F7        &kp F8        &kp F9         &kp F10       &trans
-&trans  &kp DE_N1  &kp DE_N2  &kp DE_N3  &kp DE_N4  &kp DE_N5    &kp DE_N6  &kp DE_N7     &kp DE_N8     &kp DE_N9      &kp DE_N0     &trans
-&trans  &kp F11    &kp F12    &trans     &trans     &trans       &trans     &kp DE_COLON  &kp DE_COMMA  &kp DE_PERIOD  &kp DE_MINUS  &trans
-        &trans     &trans     &trans     &trans     &trans       &trans     &trans        &trans        &trans         &trans
+&kp ESCAPE  &kp DE_N1  &kp DE_N2  &kp DE_N3  &kp DE_N4  &kp DE_N5       &kp DE_N6  &kp DE_N7  &kp DE_N8     &kp DE_N9      &kp DE_N0        &kp BSPC
+&kp TAB     &kp DE_Q   &kp DE_W   &kp DE_E   &kp DE_R   &kp DE_T        &kp DE_Z   &kp DE_U   &kp DE_I      &kp DE_O       &kp DE_P         &kp DE_U_UMLAUT
+&kp LSHFT   &kp DE_A   &kp DE_S   &kp DE_D   &kp DE_F   &kp DE_G        &kp DE_H   &kp DE_J   &kp DE_K      &kp DE_L       &kp DE_O_UMLAUT  &kp DE_A_UMLAUT
+&kp LCTRL   &kp DE_Y   &kp DE_X   &kp DE_C   &kp DE_V   &kp DE_B        &kp DE_N   &kp DE_M   &kp DE_COMMA  &kp DE_PERIOD  &kp DE_MINUS     &kp ENTER
+            &none      &none      &kp LALT   &kp LSHFT  &kp DE_SPACE    &mo 2      &mo 3      &kp RALT      &kp LGUI       &mo 1
             >;
         };
 
         bt_sys {
             bindings = <
-&none  &none  &none  &none  &none  &none    &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2       &bt BT_SEL 3     &bt BT_SEL 4  &bt BT_CLR
-&none  &none  &none  &none  &none  &none    &out OUT_BLE    &out OUT_USB  &out OUT_NONE      &none            &none         &none
-&none  &none  &none  &none  &none  &none    &none           &kp C_PREV    &kp C_PLAY_PAUSE   &kp C_NEXT       &none         &none
-&none  &none  &none  &none  &none  &none    &none           &kp C_MUTE    &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &none         &none
-       &none  &none  &none  &none  &none    &studio_unlock  &none         &none              &none            &trans
+&none  &none  &none  &none  &none  &none    &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2   &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_CLR
+&none  &none  &none  &none  &none  &none    &out OUT_BLE    &out OUT_USB  &out OUT_NONE  &none         &none         &none
+&none  &none  &none  &none  &none  &none    &none           &none         &none          &none         &none         &none
+&none  &none  &none  &none  &none  &none    &none           &none         &none          &none         &none         &none
+       &none  &none  &none  &none  &none    &studio_unlock  &none         &none          &none         &trans
             >;
         };
+
+        //         template {
+        //             bindings = <
+        // &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+        // &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+        // &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+        // &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+        //         &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+        //             >;
+        //         };
     };
 };
