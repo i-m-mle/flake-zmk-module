@@ -9,6 +9,12 @@ config ZMK_SPLIT_ROLE_CENTRAL
 config ZMK_STUDIO
     default y
 
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+    default y
+
 endif
 
 if SHIELD_LEVER_FLAKE_LEFT || SHIELD_LEVER_FLAKE_RIGHT
@@ -17,12 +23,6 @@ config ZMK_SPLIT
     default y
 
 config ZMK_BLE_EXPERIMENTAL_FEATURES
-    default y
-
-config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
-    default y
-
-config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
     default y
 
 config ZMK_PM_SOFT_OFF
