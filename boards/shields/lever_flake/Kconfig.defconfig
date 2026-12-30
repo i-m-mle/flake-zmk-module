@@ -16,4 +16,26 @@ if SHIELD_LEVER_FLAKE_LEFT || SHIELD_LEVER_FLAKE_RIGHT
 config ZMK_SPLIT
     default y
 
+config ZMK_BLE_EXPERIMENTAL_FEATURES
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
+    default y
+
+CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+    default y
+
+config ZMK_PM_SOFT_OFF
+    default y
+
+config ZMK_SLEEP
+    default y
+
+config ZMK_IDLE_TIMEOUT
+    default 180000
+
+config ZMK_IDLE_SLEEP_TIMEOUT
+    default 900000
+
 endif
+
