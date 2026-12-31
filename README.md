@@ -1,22 +1,30 @@
-# Configuration for my Lever Flake split keyboard
-My keyboard is a [Lever Flake](https://github.com/lever-tech/flake) (formerly anywhy).
-The firmware is using [ZMK Firmware](https://zmk.dev).
+# A Girl's flake
 
-The keyboard is supposed to be used as a german keyboard. The german keycodes are copied from [ZMK-locale-generator](https://github.com/joelspadin/zmk-locale-generator).
+Firmware (configuration and keymap) for my Lever Flake split keyboard.
 
-My contribution is the keymap and using the possibilities provided by the mentioned projects.
+TODO: Generate or create a nice image of the keymap. 
+
+## Main features
+
+- German layout
+- Battery reporting for both halves
+- Mouse emulation
+- Toggleable vanilla/gaming layer without combos 
 
 
-<img alt="keymap" width="100%" src="./docs/keymap.svg">
+## Links
 
-## Documentation
-
-- [Flashing Guide](./docs/flashing_guide.md)
-- Also see the documentation on building in the Lever Flake repo.
+- Lever (formerly AnyWhy) [Flake](https://github.com/lever-tech/flake) and [Flake Firmware](https://github.com/lever-tech/flake-firmware)  
+  Hardware and default firmware for my keyboard.
+- [ZMK Firmware](https://zmk.dev/docs)  
+  Documentation for the firmware
+- [ZMK-locale-generator](https://github.com/joelspadin/zmk-locale-generator)  
+  Keycodes for non-us keyboards
+- [Keymap Editor](https://nickcoutsos.github.io/keymap-editor/) by Nick Coutsos  
+  WYSIWYG editing of keymap. (use chromium based browser to open local files)
 
 ## License
 
-GPL-3.0. See [LICENSE](./LICENSE).
-
-Exception: `config/keys_de.h`. See the license provided in that file.
+GPL-3.0. See [LICENSE](./LICENSE).  
+Exception `config/keys_de.h`: UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE. See license header in that [file](./config/keys_de.h).
 
